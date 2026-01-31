@@ -1,0 +1,1 @@
+select * from {{ ref('fct_movie_ratings') }} where average_rating > 5 or average_rating < 0

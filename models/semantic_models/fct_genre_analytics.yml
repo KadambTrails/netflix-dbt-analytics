@@ -1,0 +1,29 @@
+semantic_model:
+  name: genre_performance_metrics
+  description: "Genre based performance metrics for movies including ratings and release metadata."
+  model: ref('fct_genre_analytics') 
+
+  entities:
+    - name: Genre
+      type: primary
+
+  measures:
+    - name: average_rating
+      description: "The mean rating score for the genre."
+      expr: average_rating
+      agg: average
+
+    - name: total_ratings_count
+      description: "The total number of ratings received by the genre."
+      expr: total_ratings
+      agg: sum
+
+    - name: max_rating
+      description: "The highest rating ever given to this genre."
+      expr: max_rating
+      agg: max
+
+  dimensions:
+    - name: genre
+      type: categorical
+      description: "The genre of the movies."

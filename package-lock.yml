@@ -1,0 +1,8 @@
+packages:
+  - name: dbt_date
+    package: calogica/dbt_date
+    version: 0.10.1
+  - name: dbt_utils
+    package: dbt-labs/dbt_utils
+    version: 1.3.3
+sha1_hash: 80c0008fbc4159b9810019a2d9b070ca1c1507a7

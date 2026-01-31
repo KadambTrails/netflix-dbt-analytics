@@ -1,0 +1,42 @@
+semantic_model:
+  name: movie_performance_metrics
+  description: "Performance metrics for movies including ratings and release metadata."
+  model: ref('fct_movie_performance') # Ensure this matches your final mart name
+
+  entities:
+    - name: movie_id
+      type: primary
+
+  measures:
+    - name: total_ratings_count
+      description: "The total number of ratings received by the movie."
+      expr: total_ratings
+      agg: sum
+
+    - name: average_rating
+      description: "The mean rating score for the movie."
+      expr: average_rating
+      agg: average
+
+    - name: rating_floor
+      description: "The lowest rating ever given to this movie."
+      expr: min_rating
+      agg: min
+
+    - name: rating_ceiling
+      description: "The highest rating ever given to this movie."
+      expr: max_rating
+      agg: max
+
+  dimensions:
+    - name: release_year
+      type: time
+      type_params:
+        time_granularity: year
+
+    - name: clean_movie_title
+      type: categorical
+
+    - name: genres
+      type: categorical
+      description: "The pipe-separated list of genres associated with the movie."

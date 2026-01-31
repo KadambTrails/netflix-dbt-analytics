@@ -1,0 +1,32 @@
+semantic_model:
+  name: user_behavior_metrics
+  model: ref('fct_dim_users')
+  
+  entities:
+    - name: user_id
+      type: primary
+
+  measures:
+    - name: total_active_users
+      description: "Count of unique users who have provided at least one rating."
+      expr: user_id
+      agg: count_distinct
+
+    - name: total_ratings_submitted
+      description: "The total volume of ratings across the platform."
+      expr: total_ratings
+      agg: sum
+
+    - name: average_user_tenure
+      description: "The average number of days users have been active."
+      expr: tenure_days
+      agg: average
+
+  dimensions:
+    - name: user_segment
+      type: categorical
+      description: "Classification based on activity level (e.g., Occasional Viewer)."
+
+    - name: user_behavior_label
+      type: categorical
+      description: "Label indicating reviewer style (e.g., Critical Reviewer)."

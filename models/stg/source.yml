@@ -1,0 +1,63 @@
+version: 2
+
+sources:
+  - name: NETFLIXDBT
+    database: MOVIELENS
+    schema: RAW
+    tables:
+      - name: RAW_MOVIES
+        description: "Movie details including title and genres"
+        columns:
+          - name: movieId
+            tests:
+              - unique
+              - not_null
+
+      - name: RAW_TAGS
+        description: "User tags for movies"
+        columns:
+          - name: movieId
+            description: "The unique identifier for a movie"
+            tests:
+              - relationships:
+                  to: source('NETFLIXDBT', 'RAW_MOVIES')
+                  field: movieId
+
+      - name: RAW_RATING
+        description: "User ratings for movies"
+        columns:
+          - name: movieId
+            description: "The unique identifier for a movie"
+            tests:
+              - relationships:
+                  to: source('NETFLIXDBT', 'RAW_MOVIES')
+                  field: movieId
+
+      - name: RAW_LINKS
+        description: "Links to external movie databases"
+        columns:
+          - name: movieId
+            description: "The unique identifier for a movie"
+            tests:
+              - relationships:
+                  to: source('NETFLIXDBT', 'RAW_MOVIES')
+                  field: movieId
+
+      - name: RAW_GENOMESCORES
+        description: "Genome scores for movies"
+        columns:
+          - name: movieId
+            tests:
+              - relationships:
+                  to: source('NETFLIXDBT', 'RAW_MOVIES')
+                  field: movieId
+
+      - name: RAW_GENOMETAGS
+        description: "Genome tags for movies"
+        columns:
+          - name: tagId
+            description: "The unique identifier for a genome tag"
+            tests:
+              - relationships:
+                  to: source('NETFLIXDBT', 'RAW_GENOMESCORES')
+                  field: tagId
